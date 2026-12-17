@@ -1,0 +1,25 @@
+# Dependencies and build output
+node_modules/
+.next/
+out/
+build/
+coverage/
+playwright-report/
+test-results/
+
+# Secrets: only .env.example is committed
+.env
+.env.*
+!.env.example
+
+# Local data: courses, media and the database never go in the repo
+data/
+*.db
+*.db-*
+*.sqlite
+
+# Editor and OS files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
