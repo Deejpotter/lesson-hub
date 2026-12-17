@@ -22,6 +22,17 @@ Production = `main`; staging = `dev`. Always.
   built from the `Dockerfile`, port 8310, health check `/api/health`, persistent volume on `/data`.
 - Settings live in Coolify's environment variables, never in the repo. See `.env.example`.
 
+| | Live | Staging |
+|---|---|---|
+| Branch | `main` | `dev` |
+| URL | https://learn.deejpotter.com | https://learn-staging.deejpotter.com |
+| Coolify app | `lesson-hub` `1au0bngqvgythr3ugfk5jpyn` | `lesson-hub - Staging` `ixhkzaenzcnfqw9ql8yj4opv` |
+| Coolify project / environment | `lesson-hub` `mkqmepxq22w28iz1751mtz2c` / `production` | `lesson-hub` / `staging` |
+| Volume on `/data` | `…-lesson-hub-data` | `…-lesson-hub-staging-data` |
+
+Each app has its own `BETTER_AUTH_SECRET`. Quick check after a deploy:
+`curl -s https://learn-staging.deejpotter.com/api/health` shows the deployed commit.
+
 ## Docs
 
 - `docs/plan.md`: the plan. `docs/requirements.md`: what Daniel asked for, and how each item is checked.

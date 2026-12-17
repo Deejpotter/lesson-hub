@@ -97,3 +97,23 @@ Append only. One dated, timed entry per piece of work: asked, did, found, decide
 - Daniel's buckets: `lesson-hub` and `lesson-hub-staging` in his personal deejpotter Cloudflare account, one token per bucket with Object Read & Write only.
 
 **Next:** All plan decisions are made. Next is project setup. Nothing committed yet: commit and push only when Daniel says.
+
+## 8. Project setup: app scaffold, staging and live on the NUC (18 Dec 2026)
+
+**Asked:** Daniel: "Make sure the app is fully set up and working". Taken as the project setup stage done end to end: a real app, checks, Docker, and staging and live running on the NUC.
+
+**Did:**
+- Created the app from the official Next.js 16.5.0 starter (`create-next-app`), trimmed it, and pinned every package to a version at least two weeks old (Next.js 16.5.0, React 19.3.1, TypeScript 6.0.3, ESLint 10.16.0, Vitest 5.1.2). `npm audit`: 0 vulnerabilities.
+- Home page, `GET /api/health` (status and deployed commit), icon set, web manifest, Open Graph image, `noindex`, light and dark theme, basic security headers.
+- Dockerfile (Node 24.24.0 slim, standalone output, non-root, app files read-only, writable `/data`, tini and curl for health checks, port 8310), `compose.yaml` for self-hosters, `.env.example`.
+- CI on GitHub Actions (lint, typecheck, unit tests, build, audit, Docker build; actions pinned by commit) and Dependabot into `dev`. `SECURITY.md`, `AGENTS.md`, README run and develop sections.
+- Created branch `dev`. In Coolify: project `lesson-hub` with `production` and `staging` environments; one Dockerfile app per environment through the `deejpotter-github` GitHub App, auto-deploy on, health check `/api/health`, 1 GB memory limit, persistent volume on `/data`, source commit passed to the build, its own `BETTER_AUTH_URL` and a freshly generated `BETTER_AUTH_SECRET` (stored only in Coolify).
+
+**Checked:**
+- Locally: lint, typecheck, tests (2), build all clean; the container ran healthy as user `nextjs`, could write `/data` but not its own code; every icon and manifest URL returned 200; page checked in the browser. Test container, volume and image removed afterwards.
+- CI passed on `dev`.
+- Staging (https://learn-staging.deejpotter.com): deploy finished; `/api/health` shows commit `b20bf1b`; security headers present; icons, manifest and Open Graph image return 200; page, tab title and icons checked in the browser with no console errors.
+
+**Found:** `eslint-config-next` 16.5.0 pulls in ESLint plugins that still declare ESLint 9 as their peer; the official starter uses ESLint 10 anyway. npm only warns, and lint runs clean.
+
+**Next:** Live goes up when `dev` is merged into `main` by pull request; then check https://learn.deejpotter.com the same way.
