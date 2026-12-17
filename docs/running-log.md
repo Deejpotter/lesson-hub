@@ -18,3 +18,15 @@ Append only. One dated, timed entry per piece of work: asked, did, found, decide
 1. Independent review of `docs/plan.md` by a subagent given only the plan; fix; second review; fix. Log what each changed here.
 2. Ask Daniel the open decisions in plan section 12 (licence, where to host first, name).
 3. After his approval: tick task f0df0057, create the public repo `Deejpotter/lesson-hub` with `gh`, then build milestone by milestone (one Day Planner task each). Commit and push only when Daniel says.
+
+## 2. Repo created and pushed (17 Dec 2026, evening)
+
+**Asked:** Daniel: "can you make the repo for me and push it so I can clone it here" (UR-7).
+
+**Did:** Added `README.md` and `.gitignore` (blocks `.env`, `data/`, databases and media). Checked the docs hold nothing private. Created the public repo https://github.com/Deejpotter/lesson-hub and pushed `main` (commit 795ba07).
+
+**Decided and why:** No licence file yet: it's still an open decision (plan section 12).
+
+**Mistakes:** None.
+
+**Meant:** Daniel can clone it on his home PC. The plan review is still next.
