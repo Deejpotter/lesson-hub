@@ -116,4 +116,6 @@ Append only. One dated, timed entry per piece of work: asked, did, found, decide
 
 **Found:** `eslint-config-next` 16.5.0 pulls in ESLint plugins that still declare ESLint 9 as their peer; the official starter uses ESLint 10 anyway. npm only warns, and lint runs clean.
 
-**Next:** Live goes up when `dev` is merged into `main` by pull request; then check https://learn.deejpotter.com the same way.
+**Live (18 Dec 2026):** Daniel approved the merge ("Yes"). Merged PR #2 (`dev` → `main`, merge commit `d249995`); PR #1 closed itself as merged because its commit was included. Coolify auto-deployed `main` in about 6 minutes with no manual step. Checked https://learn.deejpotter.com: `/api/health` reports `d249995`; security headers present; page, icons, manifest and Open Graph image return 200; `noindex` set; page checked in the browser with no console errors.
+
+**Next:** The sign-in stage (Better Auth).
