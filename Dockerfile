@@ -2,7 +2,7 @@
 # Build:  docker build -t lesson-hub .
 # Data (database and media, once those exist) lives in /data: mount a volume there.
 
-FROM node:24.24.0-slim AS base
+FROM node:26.15.0-slim AS base
 ENV NEXT_TELEMETRY_DISABLED=1
 
 # Install dependencies (dev dependencies too: the build needs them).
