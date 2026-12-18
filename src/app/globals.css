@@ -1,0 +1,43 @@
+/* Site-wide styles: system fonts, brand colours, light and dark. */
+:root {
+  --bg: #f7f7fb;
+  --fg: #1e1b4b;
+  --muted: #4b4f6b;
+  --brand: #3730a3;
+  --card: #ffffff;
+  --border: #e0e3f0;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14141f;
+    --fg: #eef2ff;
+    --muted: #b4b8d4;
+    --brand: #a5b4fc;
+    --card: #1d1d2c;
+    --border: #2e2e44;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--brand);
+}

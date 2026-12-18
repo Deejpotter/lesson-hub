@@ -1,0 +1,21 @@
+# Keep the build context small and free of secrets and local data.
+**/node_modules
+.next
+.git
+.github
+.env
+.env.*
+!.env.example
+data
+*.db
+*.db-*
+*.sqlite
+coverage
+playwright-report
+test-results
+docs
+Dockerfile
+compose.yaml
+README.md
+AGENTS.md
+SECURITY.md

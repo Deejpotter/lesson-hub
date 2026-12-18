@@ -1,0 +1,23 @@
+# Run lesson-hub with Docker Compose: docker compose up -d
+# Put a reverse proxy with HTTPS in front (see README). Settings come from .env.
+services:
+  app:
+    build: .
+    image: lesson-hub:local
+    env_file:
+      - path: .env
+        required: false
+    ports:
+      - "8310:8310"
+    volumes:
+      - lesson-hub-data:/data
+    # The app can only write to /data, /tmp and the Next.js cache.
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /app/.next/cache:uid=1001,gid=1001
+    mem_limit: 1g
+    restart: unless-stopped
+
+volumes:
+  lesson-hub-data:
